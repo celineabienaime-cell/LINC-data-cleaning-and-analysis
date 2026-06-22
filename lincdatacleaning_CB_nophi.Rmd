@@ -192,7 +192,7 @@ newborn3 = newborn3 %>%
 
 
 # checking for overlap btwn newborn datasets
-# newborn3 %>% filter(epic_mrn %in% newborn2$epic_mrn) # one person overlaps, austin polanco
+# newborn3 %>% filter(epic_mrn %in% newborn2$epic_mrn) # one person overlaps
 # newborn3 %>% filter(epic_mrn %in% newborn1$epic_mrn) # no overlap
 # overlap_newborn12 = newborn2 %>% filter(epic_mrn %in% newborn1$epic_mrn) # huge overlap, 154 people in both datasets
 # nonoverlap_newborn12 = newborn2 %>% filter(!(epic_mrn %in% newborn1$epic_mrn)) # people in newborn2 not in newborn1
@@ -204,11 +204,11 @@ newborn12_dup = merge(newborn1, newborn2, all =TRUE)
 newborn12 = aggregate(x = newborn12_dup, by = list(newborn12_dup$epic_mrn), FUN = function(x) na.omit(x)[1])[,-1] 
 # no duplicates
 # test2_newborn12 = full_join(newborn1, newborn2)
-# setdiff(newborn12, test2_newborn12) # see the diff. btwn 2 datasets: patient collado appears 2x in test2_newborn12
+# setdiff(newborn12, test2_newborn12) # see the diff. btwn 2 datasets: patient c****** appears 2x in test2_newborn12
 # if you do aggregate fxn after full_join you end up with the same dataset as merge then aggregate
 
 # newborn_dup = full_join(newborn12, newborn3)
-# tried to fix the one overlap (patient polanco) btwn newborn3 & newborn12 -> found lots more duplicates --> FIXED
+# tried to fix the one overlap (patient p*****o) btwn newborn3 & newborn12 -> found lots more duplicates --> FIXED
 # newborn = aggregate(x = newborn_dup, by = list(newborn_dup$epic_mrn), FUN = function(x) na.omit(x)[1])[,-1]
 
 
@@ -216,7 +216,7 @@ newborn12 = aggregate(x = newborn12_dup, by = list(newborn12_dup$epic_mrn), FUN 
 newborn_all = full_join(newborn12, newborn3) %>%
   # mutate(active_pat_id = as.character(active_pat_id)) %>%
   arrange(epic_mrn)
-# TRYING TO GET POLANCO AS ONE ROW: DONE!
+# TRYING TO GET P*****O AS ONE ROW: DONE!
 newborn_all[2001,] = coalesce(newborn_all[2001,], newborn_all[2002,])
 newborn_all = newborn_all[-2002,]
 
@@ -278,10 +278,6 @@ demo_mom_visit = merge(demo, mom_visit, all = TRUE)
 # figure out who these moms are
 # exc_moms_mvisit = mom_visit_child_id_single %>%
   # filter(is.na(mother_epic_mrn))
-
-# exc_moms_mvisit1 = demo %>%
-  # filter(!(mother_epic_mrn %in% mom_visit$mother_epic_mrn)) %>% slice(1)
-# inconclusive
 
 # comparing anchor mrns to visit mrns
 # anchor_mrns = anchor_clean %>% distinct(epic_mrn)
